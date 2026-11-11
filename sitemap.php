@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Footer Sitemap with Toggle
  * Description: Sitemap with a hide/show button in the footer.
- * Version: 1.0.4
+ * Version: 1.0.5
  * Plugin URI: https://www.youtube.com/watch?v=xvFZjo5PgG0
  * Author: Matt Petersen
  * Author URI: https://github.com/petersem
@@ -24,7 +24,7 @@ function footer_sitemap_fallback_button() {
 
 function footer_sitemap_button() {
     ?>
-    <div id="footer-sitemap-button-wrapper" style="padding-left:20px; margin-top:10px;">
+    <div id="footer-sitemap-button-wrapper" style="box-sizing:border-box; width:100%; padding-left:20px; margin-top:10px;">
         <button type="button" id="footer-sitemap-toggle"
                 style="padding:6px 12px; border-radius:8px 8px 0 0;">
             Sitemap
@@ -94,6 +94,12 @@ function footer_sitemap_output() {
             const box = document.getElementById('footer-sitemap-content');
 
             if (!btn || !box) return;
+
+            const bodyStyle = window.getComputedStyle(document.body);
+            const background = bodyStyle.backgroundColor;
+            document.getElementById('footer-sitemap-button-wrapper').style.backgroundColor = background === 'rgba(0, 0, 0, 0)'
+                ? window.getComputedStyle(document.documentElement).backgroundColor
+                : background;
 
             btn.addEventListener('click', function() {
                 if (box.style.display === 'none') {

@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Subscription
  * Description: Collects email subscriptions for event and product news.
- * Version: 1.1.3
+ * Version: 1.1.4
  * Plugin URI: https://github.com/petersem/wp-plugins
  * Author: Matt Petersen
  * Author URI: https://github.com/petersem
@@ -71,17 +71,18 @@ function subscription_footer_button() {
 	$button_text    = $form_submitted ? 'Hide Subscription Form' : 'Subscribe';
 	?>
 	<style>
-		#footer-sitemap-button-wrapper,
 		#footer-subscription-button-wrapper {
-			display: inline-block !important;
-			width: auto !important;
-			vertical-align: bottom !important;
+			box-sizing: border-box;
+			width: 100%;
 		}
-		#footer-subscription-button-wrapper {
+		#footer-sitemap-button-wrapper #footer-subscription-button-wrapper {
+			display: inline-block;
+			width: auto;
+			vertical-align: bottom !important;
 			margin-left: 8px !important;
 		}
 	</style>
-	<div id="footer-subscription-button-wrapper" style="padding-left:0; margin:10px 0 0 8px;">
+	<div id="footer-subscription-button-wrapper" style="padding-left:20px; margin:10px 0 0;">
 		<button type="button" id="footer-subscription-toggle"
 				style="padding:6px 12px; border-radius:8px 8px 0 0;">
 			<?php echo esc_html( $button_text ); ?>
@@ -94,6 +95,12 @@ function subscription_footer_button() {
 
 			if (sitemapWrapper && subscriptionWrapper) {
 				sitemapWrapper.appendChild(subscriptionWrapper);
+				subscriptionWrapper.style.paddingLeft = '0';
+			} else if (subscriptionWrapper) {
+				const background = window.getComputedStyle(document.body).backgroundColor;
+				subscriptionWrapper.style.backgroundColor = background === 'rgba(0, 0, 0, 0)'
+					? window.getComputedStyle(document.documentElement).backgroundColor
+					: background;
 			}
 		});
 	</script>
@@ -105,7 +112,7 @@ function subscription_footer_output() {
 	$panel_display  = $form_submitted ? 'block' : 'none';
 	?>
 	<div id="footer-subscription-content"
-		 style="display:<?php echo esc_attr( $panel_display ); ?>; padding:15px; border:1px solid #ccc; background:#f5f5f5; margin-top:20px;">
+		 style="display:<?php echo esc_attr( $panel_display ); ?>; padding:15px; border:1px solid #ccc; margin-top:20px;">
 		<h4>Stay up to date</h4>
 		<p>Subscribe for special events and product news.</p>
 		<style>

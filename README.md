@@ -8,7 +8,7 @@ Just a sample project to learn how to do Wordpress plugins.
 - Weather ticker and settings page (weather-ticker.php)
 - Subscription form in footer (subscription.php; uses the standard WordPress footer hook outside Astra)
 
-The sitemap and subscription tabs use the active theme's button colours, including hover styles.
+The sitemap and subscription buttons use the active theme's button styling; their background area uses the page body background colour.
 
 ## Other Examples
 **example.php**

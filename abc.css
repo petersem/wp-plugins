@@ -59,6 +59,11 @@ body {
     background-color: var(--tee-sand);
 }
 
+/* Remove Astra's generous top margin above the shop archive. */
+.post-type-archive-product #primary {
+    margin-top: 0;
+}
+
 /* Homepage */
 .home .site-content {
     background-color: var(--tee-sand);
