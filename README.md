@@ -3,9 +3,12 @@ Just a sample project to learn how to do Wordpress plugins.
 
 ## Assessment code
 **
-- Sitemap in footer (sitemap.php)
+- Sitemap in footer (sitemap.php; uses the standard WordPress footer hook outside Astra)
 - Contact Us (contact-us.php)
 - Weather ticker and settings page (weather-ticker.php)
+- Subscription form in footer (subscription.php; uses the standard WordPress footer hook outside Astra)
+
+The sitemap and subscription tabs use the active theme's button colours, including hover styles.
 
 ## Other Examples
 **example.php**

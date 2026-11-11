@@ -111,7 +111,7 @@ function cf_contact_form_render()
 
         .ast-container,
         .entry-content {
-            padding: 0 !important;
+            padding: 0 20px !important;
         }
 
         #cfContactForm label.required::after {
@@ -210,17 +210,25 @@ function cf_contact_form_render()
         #phoneExtra {
             margin-top: 4px !important;
         }
+
+        .cf-wrapper {
+            display: block;
+        }
     </style>
 
-    <form id="cfContactForm" method="post" novalidate>
-        <input type="hidden" name="cf_submit" value="1">
-        <?php wp_nonce_field('cf_feedback_nonce', 'cf_nonce'); ?>
-        <!-- First naME -->
+    <div class="cf-wrapper">
+        <form id="cfContactForm" method="post" novalidate>
+            <input type="hidden" name="cf_submit" value="1">
+            <?php wp_nonce_field('cf_feedback_nonce', 'cf_nonce'); ?>
+
+        <!-- First Name -->
         <div class="cf-control">
             <?php cf_field_icon('person'); ?>
             <div style="flex:1;">
                 <label class="required">First Name</label>
-                <input type="text" name="first_name"
+                <input
+                    type="text"
+                    name="first_name"
                     value="<?php echo esc_attr($values['first_name']); ?>"
                     data-field="first_name"
                     class="<?php echo isset($errors['first_name']) ? 'invalid' : ''; ?>">
@@ -230,12 +238,14 @@ function cf_contact_form_render()
             <div class="error-msg"><?php echo $errors['first_name']; ?></div>
         <?php endif; ?>
 
-        <!-- Last name -->
+        <!-- Last Name -->
         <div class="cf-control">
             <?php cf_field_icon('family'); ?>
             <div style="flex:1;">
                 <label class="required">Last Name</label>
-                <input type="text" name="last_name"
+                <input
+                    type="text"
+                    name="last_name"
                     value="<?php echo esc_attr($values['last_name']); ?>"
                     data-field="last_name"
                     class="<?php echo isset($errors['last_name']) ? 'invalid' : ''; ?>">
@@ -250,7 +260,9 @@ function cf_contact_form_render()
             <?php cf_field_icon('email'); ?>
             <div style="flex:1;">
                 <label class="required">Email</label>
-                <input type="email" name="email"
+                <input
+                    type="email"
+                    name="email"
                     value="<?php echo esc_attr($values['email']); ?>"
                     data-field="email"
                     class="<?php echo isset($errors['email']) ? 'invalid' : ''; ?>">
@@ -260,12 +272,14 @@ function cf_contact_form_render()
             <div class="error-msg"><?php echo $errors['email']; ?></div>
         <?php endif; ?>
 
-        <!-- Content type -->
+        <!-- Contact Type -->
         <div class="cf-control">
             <?php cf_field_icon('contact'); ?>
             <div style="flex:1;">
                 <label class="required">Contact Type</label>
-                <select name="contact_type" id="contact_type"
+                <select
+                    name="contact_type"
+                    id="contact_type"
                     data-field="contact_type"
                     class="<?php echo isset($errors['contact_type']) ? 'invalid' : ''; ?>">
                     <option value="">Select…</option>
@@ -280,12 +294,14 @@ function cf_contact_form_render()
 
         <!-- Phone -->
         <div id="phoneExtra" style="display:none;">
-
             <div class="cf-control">
                 <?php cf_field_icon('phone'); ?>
                 <div style="flex:1;">
                     <label class="phone-required required">Phone</label>
-                    <input type="tel" name="phone" id="phone"
+                    <input
+                        type="tel"
+                        name="phone"
+                        id="phone"
                         value="<?php echo esc_attr($values['phone']); ?>"
                         data-field="phone"
                         class="<?php echo isset($errors['phone']) ? 'invalid' : ''; ?>">
@@ -295,11 +311,14 @@ function cf_contact_form_render()
                 <div class="error-msg"><?php echo $errors['phone']; ?></div>
             <?php endif; ?>
 
+            <!-- Best Day -->
             <div class="cf-control">
                 <?php cf_field_icon('calendar'); ?>
                 <div style="flex:1;">
                     <label class="phone-required required">Best Day</label>
-                    <input type="date" name="best_day"
+                    <input
+                        type="date"
+                        name="best_day"
                         min="<?php echo date('Y-m-d', strtotime('+1 day')); ?>"
                         value="<?php echo esc_attr($values['best_day']); ?>"
                         data-field="best_day"
@@ -311,11 +330,14 @@ function cf_contact_form_render()
                 <div class="error-msg"><?php echo $errors['best_day']; ?></div>
             <?php endif; ?>
 
+            <!-- Best Time Range -->
             <div class="cf-control">
                 <?php cf_field_icon('clock'); ?>
                 <div style="flex:1;">
                     <label class="phone-required required">Best Time Range</label>
-                    <select name="time_range" id="time_range"
+                    <select
+                        name="time_range"
+                        id="time_range"
                         data-field="time_range"
                         class="<?php echo isset($errors['time_range']) ? 'invalid' : ''; ?>">
                         <option value="">Select…</option>
@@ -335,7 +357,9 @@ function cf_contact_form_render()
             <?php cf_field_icon('subject'); ?>
             <div style="flex:1;">
                 <label class="required">Subject</label>
-                <input type="text" name="subject"
+                <input
+                    type="text"
+                    name="subject"
                     value="<?php echo esc_attr($values['subject']); ?>"
                     data-field="subject"
                     class="<?php echo isset($errors['subject']) ? 'invalid' : ''; ?>">
@@ -350,11 +374,10 @@ function cf_contact_form_render()
             <?php cf_field_icon('notes'); ?>
             <div style="flex:1;">
                 <label class="required">Notes</label>
-                <textarea name="notes"
+                <textarea
+                    name="notes"
                     data-field="notes"
-                    class="<?php echo isset($errors['notes']) ? 'invalid' : ''; ?>"><?php
-                                                                                    echo esc_textarea($values['notes']);
-                                                                                    ?></textarea>
+                    class="<?php echo isset($errors['notes']) ? 'invalid' : ''; ?>"><?php echo esc_textarea($values['notes']); ?></textarea>
             </div>
         </div>
         <?php if (isset($errors['notes'])): ?>
@@ -370,6 +393,7 @@ function cf_contact_form_render()
         </button>
 
     </form>
+    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {

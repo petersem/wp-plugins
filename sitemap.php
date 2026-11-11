@@ -1,8 +1,8 @@
 <?php
 /*
  * Plugin Name: Footer Sitemap with Toggle
- * Description: Sitemap with hide/show button inside Astra theme footer.
- * Version: 1.0.2
+ * Description: Sitemap with a hide/show button in the footer.
+ * Version: 1.0.3
  * Plugin URI: https://www.youtube.com/watch?v=xvFZjo5PgG0
  * Author: Matt Petersen
  * Author URI: https://github.com/petersem
@@ -12,18 +12,21 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-// Button inside Astra footer
+// Keep the button inside Astra's footer when available.
 add_action( 'astra_footer', 'footer_sitemap_button', 0 );
+add_action( 'wp_footer', 'footer_sitemap_fallback_button', 4 );
+
+function footer_sitemap_fallback_button() {
+    if ( ! did_action( 'astra_footer' ) ) {
+        footer_sitemap_button();
+    }
+}
 
 function footer_sitemap_button() {
     ?>
     <div id="footer-sitemap-button-wrapper" style="padding-left:20px; margin-top:10px;">
-        <button id="footer-sitemap-toggle"
-                style="padding:6px 12px; 
-                       border-radius:8px 8px 0 0;
-                       background:#ccc;
-                       color:#000;
-                       border:1px solid #999;">
+        <button type="button" id="footer-sitemap-toggle"
+                style="padding:6px 12px; border-radius:8px 8px 0 0;">
             Sitemap
         </button>
     </div>
@@ -90,17 +93,14 @@ function footer_sitemap_output() {
             const btn = document.getElementById('footer-sitemap-toggle');
             const box = document.getElementById('footer-sitemap-content');
 
+            if (!btn || !box) return;
+
             btn.addEventListener('click', function() {
                 if (box.style.display === 'none') {
 
                     // Show sitemap
                     box.style.display = 'block';
                     btn.textContent = 'Hide Sitemap';
-
-                    // Change button to Astra blue
-                    btn.style.background = '#1e73be';
-                    btn.style.color = '#fff';
-                    btn.style.borderColor = '#1e73be';
 
                     // Scroll to bottom smoothly
                     window.scrollTo({
@@ -114,10 +114,6 @@ function footer_sitemap_output() {
                     box.style.display = 'none';
                     btn.textContent = 'Sitemap';
 
-                    // Change button back to grey
-                    btn.style.background = '#ccc';
-                    btn.style.color = '#000';
-                    btn.style.borderColor = '#999';
                 }
             });
         });

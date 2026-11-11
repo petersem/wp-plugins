@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Subscription
  * Description: Collects email subscriptions for event and product news.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Plugin URI: https://github.com/petersem/wp-plugins
  * Author: Matt Petersen
  * Author URI: https://github.com/petersem
@@ -57,14 +57,18 @@ function subscription_install() {
 }
 
 add_action( 'astra_footer', 'subscription_footer_button', 0 );
+add_action( 'wp_footer', 'subscription_footer_fallback_button', 4 );
 add_action( 'wp_footer', 'subscription_footer_output', 5 );
+
+function subscription_footer_fallback_button() {
+	if ( ! did_action( 'astra_footer' ) ) {
+		subscription_footer_button();
+	}
+}
 
 function subscription_footer_button() {
 	$form_submitted = isset( $_POST['subscription_submit'] ) || isset( $_POST['subscription_unsubscribe'] );
 	$button_text    = $form_submitted ? 'Hide Subscription Form' : 'Subscribe';
-	$button_style   = $form_submitted
-		? 'background:#1e73be; color:#fff; border-color:#1e73be;'
-		: 'background:#ccc; color:#000; border-color:#999;';
 	?>
 	<style>
 		#footer-sitemap-button-wrapper,
@@ -78,8 +82,8 @@ function subscription_footer_button() {
 		}
 	</style>
 	<div id="footer-subscription-button-wrapper" style="padding-left:0; margin:10px 0 0 8px;">
-		<button id="footer-subscription-toggle"
-				style="padding:6px 12px; border-radius:8px 8px 0 0; <?php echo esc_attr( $button_style ); ?>">
+		<button type="button" id="footer-subscription-toggle"
+				style="padding:6px 12px; border-radius:8px 8px 0 0;">
 			<?php echo esc_html( $button_text ); ?>
 		</button>
 	</div>
@@ -138,10 +142,6 @@ function subscription_footer_output() {
 				const isHidden = content.style.display === 'none';
 				content.style.display = isHidden ? 'block' : 'none';
 				button.textContent = isHidden ? 'Hide Subscription Form' : 'Subscribe';
-				button.style.background = isHidden ? '#1e73be' : '#ccc';
-				button.style.color = isHidden ? '#fff' : '#000';
-				button.style.borderColor = isHidden ? '#1e73be' : '#999';
-
 				if (isHidden) {
 					window.scrollTo({
 						top: document.body.scrollHeight,

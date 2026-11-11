@@ -1,0 +1,176 @@
+/*
+ * Astra: natural desert T-shirt shop
+ * Paste into Appearance > Customize > Additional CSS.
+ * Adjust the colours below to suit your brand.
+ */
+body {
+    --tee-ink: #342d24;
+    --tee-sand: #f0e5d1;
+    --tee-dune: #dfcbb0;
+    --tee-cream: #fffaf0;
+    --tee-clay: #9c523c;
+    --tee-sage: #6f7a5c;
+}
+
+/* Astra header and desktop navigation */
+#masthead .ast-primary-header-bar,
+#masthead .main-header-bar {
+    background: var(--tee-dune);
+    border-bottom: 3px solid var(--tee-clay);
+}
+
+#masthead .site-title a,
+#masthead .site-title a:hover {
+    color: var(--tee-ink);
+    text-decoration: none;
+}
+
+#masthead .site-description {
+    color: var(--tee-ink);
+}
+
+@media (min-width: 922px) {
+    #masthead .main-header-menu > .menu-item > .menu-link {
+        color: var(--tee-ink);
+    }
+
+    #masthead .main-header-menu > .menu-item > .menu-link:hover,
+    #masthead .main-header-menu > .menu-item > .menu-link:focus-visible,
+    #masthead .main-header-menu > .current-menu-item > .menu-link {
+        color: var(--tee-clay);
+        text-decoration: underline;
+        text-decoration-color: var(--tee-clay);
+        text-decoration-thickness: 3px;
+        text-underline-offset: 0.35em;
+    }
+}
+
+#masthead .menu-toggle {
+    background: var(--tee-cream);
+    color: var(--tee-ink);
+}
+
+#masthead .menu-toggle .ast-mobile-svg {
+    fill: currentColor;
+}
+
+/* Warm sand around the content. */
+.site-content {
+    background-color: var(--tee-sand);
+}
+
+/* Homepage */
+.home .site-content {
+    background-color: var(--tee-sand);
+    background-image: radial-gradient(circle, rgba(156, 82, 60, 0.12) 1px, transparent 1.5px);
+    background-size: 18px 18px;
+}
+
+.home .entry-title {
+    text-decoration: underline;
+    text-decoration-color: var(--tee-clay);
+    text-decoration-thickness: 4px;
+    text-underline-offset: 0.2em;
+}
+
+.home .entry-content .wp-block-button__link,
+.woocommerce ul.products li.product .button,
+.wc-block-product-template .wp-block-button__link {
+    background: var(--tee-dune);
+    border: 2px solid var(--tee-ink);
+    border-radius: 4px;
+    box-shadow: 4px 4px 0 var(--tee-clay);
+    color: var(--tee-ink);
+    font-weight: 700;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.home .entry-content .wp-block-button__link:hover,
+.woocommerce ul.products li.product .button:hover,
+.wc-block-product-template .wp-block-button__link:hover {
+    background: #ebdcc7;
+    color: var(--tee-ink);
+    box-shadow: 2px 2px 0 var(--tee-clay);
+    transform: translate(2px, 2px);
+}
+
+/* Product cards: parchment surfaces keep product details readable. */
+.wc-block-product-template > li,
+.woocommerce ul.products li.product {
+    background: var(--tee-cream);
+    border: 2px solid var(--tee-ink);
+    border-radius: 8px;
+    box-shadow: 5px 5px 0 var(--tee-sage);
+    box-sizing: border-box;
+    padding: 12px;
+    transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.wc-block-product-template > li:hover,
+.woocommerce ul.products li.product:hover {
+    box-shadow: 7px 7px 0 var(--tee-clay);
+    transform: translate(-2px, -2px);
+}
+
+/* Astra footer */
+#colophon {
+    border-top: 3px solid var(--tee-clay);
+}
+
+#colophon .site-primary-footer-wrap,
+#colophon .site-above-footer-wrap,
+#colophon .site-below-footer-wrap,
+#colophon .footer-adv,
+#colophon .ast-small-footer {
+    background: var(--tee-dune);
+    color: var(--tee-ink);
+}
+
+#colophon .widget-title,
+#colophon .site-footer-primary-section,
+#colophon .site-footer-above-section,
+#colophon .site-footer-below-section,
+#colophon .ast-small-footer {
+    color: var(--tee-ink);
+}
+
+#colophon .widget-title {
+    text-decoration: underline;
+    text-decoration-color: var(--tee-clay);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3em;
+}
+
+#colophon a {
+    color: var(--tee-ink);
+}
+
+#colophon a:hover,
+#colophon a:focus-visible {
+    color: var(--tee-clay);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+:is(#masthead, .site-content, #colophon, #footer-sitemap-content, #footer-subscription-content) :focus-visible {
+    outline: 3px solid var(--tee-clay);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home .entry-content .wp-block-button__link,
+    .woocommerce ul.products li.product .button,
+    .wc-block-product-template .wp-block-button__link,
+    .wc-block-product-template > li,
+    .woocommerce ul.products li.product {
+        transition: none;
+    }
+
+    .home .entry-content .wp-block-button__link:hover,
+    .woocommerce ul.products li.product .button:hover,
+    .wc-block-product-template .wp-block-button__link:hover,
+    .wc-block-product-template > li:hover,
+    .woocommerce ul.products li.product:hover {
+        transform: none;
+    }
+}
