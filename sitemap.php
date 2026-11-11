@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Footer Sitemap with Toggle
  * Description: Sitemap with a hide/show button in the footer.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Plugin URI: https://www.youtube.com/watch?v=xvFZjo5PgG0
  * Author: Matt Petersen
  * Author URI: https://github.com/petersem

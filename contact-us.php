@@ -2,7 +2,7 @@
 /*
 * Plugin Name: Contact Us
 * Description: Contact Us form with admin management.
-* Version: 1.2.0
+* Version: 1.2.1
 * Author: Matt Petersen
 * Author URI: https://github.com/petersem
 * GitHub Plugin URI: https://github.com/petersem/wp-plugins
