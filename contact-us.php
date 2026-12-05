@@ -2,7 +2,7 @@
 /*
 * Plugin Name: Contact Us
 * Description: Contact Us form with admin management.
-* Version: 1.2.2
+* Version: 1.3.0
 * Author: Matt Petersen
 * Author URI: https://github.com/petersem
 * GitHub Plugin URI: https://github.com/petersem/wp-plugins
@@ -612,6 +612,63 @@ function cf_feedback_process()
 // Admin Menu
 add_action('admin_menu', 'cf_feedback_admin_menu');
 
+function cf_add_feedback_help() {
+    $screen = get_current_screen();
+
+    if ($screen->id !== 'toplevel_page_cf-feedback') {
+        return;
+    }
+
+    $screen->add_help_tab(array(
+        'id' => 'cf_overview',
+        'title' => 'Overview',
+        'content' => '<p><strong>Contact Us Plugin</strong> manages contact form submissions from your website visitors.</p>
+            <p>Visitors can submit inquiries through the contact form (use shortcode <code>[contact_form]</code> on any page). All submissions are displayed here for review and follow-up.</p>',
+    ));
+
+    $screen->add_help_tab(array(
+        'id' => 'cf_usage',
+        'title' => 'How to Use',
+        'content' => '<h4>Managing Submissions</h4>
+            <ul>
+                <li><strong>View submissions:</strong> All contact form entries are listed below</li>
+                <li><strong>Filter view:</strong> Click "Show All Records" to toggle between new and all submissions</li>
+                <li><strong>Mark as actioned:</strong> Click the "Mark as Actioned" button after contacting the person</li>
+                <li><strong>Delete:</strong> Click "Delete" to remove old submissions</li>
+                <li><strong>Pagination:</strong> Use page navigation to browse through submissions</li>
+            </ul>
+            <h4>Frontend Form</h4>
+            <ul>
+                <li>Add the contact form to any page or post using: <code>[contact_form]</code></li>
+                <li>Visitors fill out the form with their inquiry details</li>
+                <li>Submissions automatically appear in this admin page</li>
+                <li>Form includes validation and user-friendly error messages</li>
+            </ul>',
+    ));
+
+    $screen->add_help_tab(array(
+        'id' => 'cf_tips',
+        'title' => 'Tips',
+        'content' => '<h4>Tips for Best Results</h4>
+            <ul>
+                <li>Add the contact form to key pages: Contact, About, Services, etc.</li>
+                <li>Mark submissions as "Actioned" once you\'ve contacted the person</li>
+                <li>Filter by unactioned to focus on new leads that need follow-up</li>
+                <li>Regularly delete old submissions to keep the list manageable</li>
+                <li>Consider exporting submissions regularly for backup</li>
+                <li>Contact forms improve SEO and lead generation</li>
+                <li>Ensure your privacy policy mentions contact form data collection</li>
+            </ul>',
+    ));
+
+    $screen->set_help_sidebar(
+        '<p><strong>Need more help?</strong></p>
+        <p>Visit the <a href="' . esc_url('https://github.com/petersem/wp-plugins') . '" target="_blank">plugin GitHub repository</a> for documentation.</p>
+        <p><strong>Plugin Version:</strong> 1.2.2</p>
+        <p><strong>Author:</strong> Matt Petersen</p>'
+    );
+}
+
 function cf_feedback_admin_menu()
 {
     add_menu_page(
@@ -630,6 +687,8 @@ function cf_feedback_admin_page()
 {
     global $wpdb;
     $table = $wpdb->prefix . 'feedback';
+
+    cf_add_feedback_help();
 
     /* Mark as called */
     if (isset($_GET['called']) && is_numeric($_GET['called'])) {
@@ -660,6 +719,18 @@ function cf_feedback_admin_page()
 
     echo '<div class="wrap"><h1>Contact Us</h1>';
 
+    echo '<div style="background-color: #f1f1f1; padding: 15px; margin: 20px 0; border-left: 4px solid #0073aa; border-radius: 3px;">
+        <p><strong>📋 Contact Form Submissions</strong></p>
+        <p>This page displays all submissions from the contact form on your website. Use the shortcode <code>[contact_form]</code> on any page to display the contact form.</p>
+        <p style="margin-bottom: 0;"><strong>Quick Actions:</strong></p>
+        <ul style="margin: 5px 0 0 20px;">
+            <li>Click "Mark as Actioned" after contacting someone</li>
+            <li>Click "Show All Records" to toggle between new and all submissions</li>
+            <li>Click "Delete" to remove old submissions</li>
+            <li>Need help? Click the "Help" button in the top right corner</li>
+        </ul>
+    </div>';
+
     echo '<form method="get" style="margin-bottom:10px;">';
     echo '<input type="hidden" name="page" value="cf-feedback">';
     echo '<input type="hidden" name="show_all" value="' . ($show_all ? '1' : '0') . '">';
@@ -688,8 +759,9 @@ function cf_feedback_admin_page()
         )
     );
 
-    /* Table */
-    echo '<table class="widefat fixed striped">
+    /* Table with horizontal scrolling */
+    echo '<div style="overflow-x: auto; overflow-y: visible; border: 1px solid #ccc; border-radius: 3px; margin: 20px 0;">
+        <table class="widefat fixed striped" style="min-width: 100%; width: auto;">
             <thead>
                 <tr>
                     <th>Created</th>
@@ -735,7 +807,7 @@ function cf_feedback_admin_page()
         echo '<tr><td colspan="11">No records found.</td></tr>';
     }
 
-    echo '</tbody></table>';
+    echo '</tbody></table></div>';
 
     /* Pagination */
     $total_pages = ceil($total / $per_page);

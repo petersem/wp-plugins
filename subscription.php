@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Subscription
  * Description: Collects email subscriptions for event and product news.
- * Version: 1.1.6
+ * Version: 1.2.0
  * Plugin URI: https://github.com/petersem/wp-plugins
  * Author: Matt Petersen
  * Author URI: https://github.com/petersem
@@ -238,6 +238,67 @@ function subscription_add_email( $email ) {
 add_action( 'admin_menu', 'subscription_register_admin_page' );
 add_action( 'admin_post_subscription_export_csv', 'subscription_export_csv' );
 
+function subscription_add_admin_help() {
+	$screen = get_current_screen();
+
+	if ( $screen->id !== 'toplevel_page_subscription-subscribers' ) {
+		return;
+	}
+
+	$screen->add_help_tab(
+		array(
+			'id'      => 'subscription_overview',
+			'title'   => 'Overview',
+			'content' => '<p><strong>Subscription Plugin</strong> allows you to manage email subscriptions from your website visitors.</p>
+				<p>Visitors can subscribe and unsubscribe through the subscription form in your site footer. All subscriptions are stored securely and can be managed from this admin page.</p>',
+		)
+	);
+
+	$screen->add_help_tab(
+		array(
+			'id'      => 'subscription_usage',
+			'title'   => 'How to Use',
+			'content' => '<h4>Managing Subscribers</h4>
+				<ul>
+					<li><strong>View all:</strong> All subscribed emails are displayed in the table below</li>
+					<li><strong>Search:</strong> Use the search box to find subscribers by email address</li>
+					<li><strong>Delete:</strong> Click the "Delete" button to remove a subscriber</li>
+					<li><strong>Export:</strong> Click "Download CSV" to export all subscribers for email campaigns</li>
+				</ul>
+				<h4>Frontend Form</h4>
+				<ul>
+					<li>The subscription form automatically appears in your site footer</li>
+					<li>Visitors click the "Subscribe" button to show the form</li>
+					<li>They can enter their email and click Subscribe or Unsubscribe</li>
+					<li>Works with all WordPress themes</li>
+				</ul>',
+		)
+	);
+
+	$screen->add_help_tab(
+		array(
+			'id'      => 'subscription_tips',
+			'title'   => 'Tips',
+			'content' => '<h4>Tips for Best Results</h4>
+				<ul>
+					<li>Regularly export your subscriber list for backup</li>
+					<li>Use CSV exports to integrate with email marketing platforms (Mailchimp, ConvertKit, etc.)</li>
+					<li>Monitor subscription growth to track audience engagement</li>
+					<li>Include an unsubscribe link in your email campaigns</li>
+					<li>Respect GDPR and privacy regulations - delete emails upon request</li>
+					<li>Consider adding opt-in consent text to comply with regulations</li>
+				</ul>',
+		)
+	);
+
+	$screen->set_help_sidebar(
+		'<p><strong>Need more help?</strong></p>
+		<p>Visit the <a href="' . esc_url( 'https://github.com/petersem/wp-plugins' ) . '" target="_blank">plugin GitHub repository</a> for documentation and support.</p>
+		<p><strong>Plugin Version:</strong> 1.1.6</p>
+		<p><strong>Author:</strong> Matt Petersen</p>'
+	);
+}
+
 function subscription_register_admin_page() {
 	add_menu_page(
 		'Subscribers',
@@ -260,6 +321,8 @@ function subscription_render_admin_page() {
 	$notice       = '';
 	$search       = isset( $_GET['subscription_search'] ) ? sanitize_text_field( wp_unslash( $_GET['subscription_search'] ) ) : '';
 	$table_name   = subscription_table_name();
+
+	subscription_add_admin_help();
 
 	if ( isset( $_POST['subscription_delete_id'] ) ) {
 		if ( ! isset( $_POST['subscription_admin_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['subscription_admin_nonce'] ) ), 'subscription_delete' ) ) {
@@ -288,6 +351,17 @@ function subscription_render_admin_page() {
 	?>
 	<div class="wrap">
 		<h1>Subscribers</h1>
+		<div class="subscription-info-box" style="background-color: #f1f1f1; padding: 15px; margin: 20px 0; border-left: 4px solid #0073aa; border-radius: 3px;">
+			<p><strong>📧 Email Subscription Management</strong></p>
+			<p>This page shows all email subscribers from your site's footer subscription form. You can search, export, or delete subscribers as needed.</p>
+			<p style="margin-bottom: 0;"><strong>Quick Actions:</strong></p>
+			<ul style="margin: 5px 0 0 20px;">
+				<li>Click "Download CSV" to export all subscribers for email campaigns</li>
+				<li>Use the search box to find specific subscribers</li>
+				<li>Click "Delete" to remove subscribers from the list</li>
+				<li>Need help? Click the "Help" button in the top right corner</li>
+			</ul>
+		</div>
 		<?php echo wp_kses_post( $notice ); ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display: inline-block; margin: 0 0 12px;">
 			<input type="hidden" name="action" value="subscription_export_csv">
@@ -305,36 +379,38 @@ function subscription_render_admin_page() {
 			<?php endif; ?>
 		</form>
 
-		<table class="wp-list-table widefat fixed striped">
-			<thead>
-				<tr>
-					<th scope="col">ID</th>
-					<th scope="col">Email</th>
-					<th scope="col">Subscribed</th>
-					<th scope="col">Actions</th>
-				</tr>
-			</thead>
-			<tbody>
-				<?php if ( empty( $subscribers ) ) : ?>
-					<tr><td colspan="4">No matching subscribers found.</td></tr>
-				<?php else : ?>
-					<?php foreach ( $subscribers as $subscriber ) : ?>
-						<tr>
-							<td><?php echo esc_html( $subscriber->id ); ?></td>
-							<td><?php echo esc_html( $subscriber->email ); ?></td>
-							<td><?php echo esc_html( $subscriber->subscribed_at ); ?></td>
-							<td>
-								<form method="post">
-									<?php wp_nonce_field( 'subscription_delete', 'subscription_admin_nonce' ); ?>
-									<input type="hidden" name="subscription_delete_id" value="<?php echo esc_attr( $subscriber->id ); ?>">
-									<button type="submit" class="button-link-delete" onclick="return confirm('Delete this subscriber?');">Delete</button>
-								</form>
-							</td>
-						</tr>
-					<?php endforeach; ?>
-				<?php endif; ?>
-			</tbody>
-		</table>
+		<div style="overflow-x: auto; overflow-y: visible; border: 1px solid #ccc; border-radius: 3px;">
+			<table class="wp-list-table widefat fixed striped">
+				<thead>
+					<tr>
+						<th scope="col">ID</th>
+						<th scope="col">Email</th>
+						<th scope="col">Subscribed</th>
+						<th scope="col">Actions</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php if ( empty( $subscribers ) ) : ?>
+						<tr><td colspan="4">No matching subscribers found.</td></tr>
+					<?php else : ?>
+						<?php foreach ( $subscribers as $subscriber ) : ?>
+							<tr>
+								<td><?php echo esc_html( $subscriber->id ); ?></td>
+								<td><?php echo esc_html( $subscriber->email ); ?></td>
+								<td><?php echo esc_html( $subscriber->subscribed_at ); ?></td>
+								<td>
+									<form method="post">
+										<?php wp_nonce_field( 'subscription_delete', 'subscription_admin_nonce' ); ?>
+										<input type="hidden" name="subscription_delete_id" value="<?php echo esc_attr( $subscriber->id ); ?>">
+										<button type="submit" class="button-link-delete" onclick="return confirm('Delete this subscriber?');">Delete</button>
+									</form>
+								</td>
+							</tr>
+						<?php endforeach; ?>
+					<?php endif; ?>
+				</tbody>
+			</table>
+		</div>
 	</div>
 	<?php
 }

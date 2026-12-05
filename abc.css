@@ -1,52 +1,74 @@
 /*
- * Astra: natural desert T-shirt shop
+ * Astra: clean, modern T-shirt storefront.
  * Paste into Appearance > Customize > Additional CSS.
- * Adjust the colours below to suit your brand.
  */
 body {
-    --tee-ink: #342d24;
-    --tee-sand: #f0e5d1;
-    --tee-dune: #dfcbb0;
-    --tee-cream: #fffaf0;
-    --tee-clay: #9c523c;
-    --tee-sage: #6f7a5c;
+    --tee-ink: #1f2937;
+    --tee-muted: #64748b;
+    --tee-blue: #2563eb;
+    --tee-blue-dark: #1d4ed8;
+    --tee-blue-soft: #eff6ff;
+    --tee-border: #e5e7eb;
+    --tee-surface: #ffffff;
+    --tee-page: #f8fafc;
 }
 
-/* Astra header and desktop navigation */
+body,
+button,
+input,
+select,
+textarea {
+    color: var(--tee-ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Header and navigation */
 #masthead .ast-primary-header-bar,
 #masthead .main-header-bar {
-    background: var(--tee-dune);
-    border-bottom: 3px solid var(--tee-clay);
+    background: var(--tee-surface);
+    border-bottom: 1px solid var(--tee-border);
+}
+
+#masthead .ast-primary-header-bar::before,
+#masthead .main-header-bar::before {
+    content: none;
+}
+
+#masthead .custom-logo-link img {
+    filter: brightness(0.55) saturate(1.25);
+    max-height: 68px;
+    width: auto;
 }
 
 #masthead .site-title a,
-#masthead .site-title a:hover {
-    color: var(--tee-ink);
-    text-decoration: none;
-}
-
+#masthead .site-title a:hover,
 #masthead .site-description {
     color: var(--tee-ink);
+}
+
+#masthead .site-title a {
+    font-weight: 700;
+    text-decoration: none;
 }
 
 @media (min-width: 922px) {
     #masthead .main-header-menu > .menu-item > .menu-link {
         color: var(--tee-ink);
+        font-weight: 500;
     }
 
     #masthead .main-header-menu > .menu-item > .menu-link:hover,
     #masthead .main-header-menu > .menu-item > .menu-link:focus-visible,
     #masthead .main-header-menu > .current-menu-item > .menu-link {
-        color: var(--tee-clay);
-        text-decoration: underline;
-        text-decoration-color: var(--tee-clay);
-        text-decoration-thickness: 3px;
-        text-underline-offset: 0.35em;
+        color: var(--tee-blue);
+        text-decoration: none;
     }
 }
 
 #masthead .menu-toggle {
-    background: var(--tee-cream);
+    background: var(--tee-surface);
+    border: 1px solid var(--tee-border);
+    border-radius: 6px;
     color: var(--tee-ink);
 }
 
@@ -54,72 +76,155 @@ body {
     fill: currentColor;
 }
 
-/* Warm sand around the content. */
-.site-content {
-    background-color: var(--tee-sand);
+/* Page surfaces and shop heading */
+.site-content,
+.home .site-content {
+    background: var(--tee-page);
 }
 
-/* Remove Astra's generous top margin above the shop archive. */
+.home .entry-title {
+    text-decoration: none;
+}
+
 .post-type-archive-product #primary {
     margin-top: 0;
 }
 
-/* Homepage */
-.home .site-content {
-    background-color: var(--tee-sand);
-    background-image: radial-gradient(circle, rgba(156, 82, 60, 0.12) 1px, transparent 1.5px);
-    background-size: 18px 18px;
+.woocommerce-products-header,
+.woocommerce .woocommerce-result-count,
+.woocommerce .woocommerce-ordering {
+    color: var(--tee-muted);
 }
 
-.home .entry-title {
-    text-decoration: underline;
-    text-decoration-color: var(--tee-clay);
-    text-decoration-thickness: 4px;
-    text-underline-offset: 0.2em;
-}
-
-.home .entry-content .wp-block-button__link,
-.woocommerce ul.products li.product .button,
-.wc-block-product-template .wp-block-button__link {
-    background: var(--tee-dune);
-    border: 2px solid var(--tee-ink);
-    border-radius: 4px;
-    box-shadow: 4px 4px 0 var(--tee-clay);
+.woocommerce-products-header__title,
+.woocommerce-page h1,
+.woocommerce-page h2 {
     color: var(--tee-ink);
     font-weight: 700;
-    transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
-.home .entry-content .wp-block-button__link:hover,
-.woocommerce ul.products li.product .button:hover,
-.wc-block-product-template .wp-block-button__link:hover {
-    background: #ebdcc7;
+.woocommerce-products-header__title {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    letter-spacing: -0.035em;
+}
+
+.woocommerce .woocommerce-ordering select,
+.woocommerce select,
+.woocommerce input[type="text"],
+.woocommerce input[type="email"],
+.woocommerce input[type="tel"],
+.woocommerce input[type="password"],
+.woocommerce input[type="number"],
+.woocommerce textarea {
+    background-color: var(--tee-surface);
+    border: 1px solid var(--tee-border);
+    border-radius: 6px;
     color: var(--tee-ink);
-    box-shadow: 2px 2px 0 var(--tee-clay);
-    transform: translate(2px, 2px);
+    min-height: 42px;
+    padding: 8px 12px;
 }
 
-/* Product cards: parchment surfaces keep product details readable. */
-.wc-block-product-template > li,
+/* A responsive product grid with quiet, consistent cards. */
+.woocommerce ul.products {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+}
+
+.woocommerce ul.products::before,
+.woocommerce ul.products::after {
+    content: none;
+    display: none;
+}
+
 .woocommerce ul.products li.product {
-    background: var(--tee-cream);
-    border: 2px solid var(--tee-ink);
-    border-radius: 8px;
-    box-shadow: 5px 5px 0 var(--tee-sage);
+    background: var(--tee-surface);
+    border: 1px solid var(--tee-border);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     box-sizing: border-box;
-    padding: 12px;
-    transition: box-shadow 160ms ease, transform 160ms ease;
+    float: none;
+    margin: 0;
+    padding: 14px;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+    width: auto;
 }
 
-.wc-block-product-template > li:hover,
 .woocommerce ul.products li.product:hover {
-    box-shadow: 7px 7px 0 var(--tee-clay);
-    transform: translate(-2px, -2px);
+    border-color: #bfdbfe;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+.woocommerce ul.products li.product a img {
+    border-radius: 6px;
+    margin-bottom: 14px;
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+    color: var(--tee-ink);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.woocommerce ul.products li.product .price {
+    color: var(--tee-ink);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.woocommerce ul.products li.product .ast-woo-product-category,
+.woocommerce ul.products li.product .woocommerce-loop-product__category {
+    color: var(--tee-muted);
+    font-size: 0.8rem;
+}
+
+/* Shared buttons, including shop, cart, checkout and content blocks. */
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button,
+.woocommerce #respond input#submit,
+.woocommerce ul.products li.product .button,
+.home .entry-content .wp-block-button__link,
+.wc-block-product-template .wp-block-button__link {
+    background: var(--tee-blue);
+    border: 1px solid var(--tee-blue);
+    border-radius: 6px;
+    box-shadow: none;
+    color: #ffffff;
+    font-weight: 600;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.woocommerce input.button:hover,
+.woocommerce #respond input#submit:hover,
+.woocommerce ul.products li.product .button:hover,
+.home .entry-content .wp-block-button__link:hover,
+.wc-block-product-template .wp-block-button__link:hover {
+    background: var(--tee-blue-dark);
+    border-color: var(--tee-blue-dark);
+    color: #ffffff;
+}
+
+.woocommerce-message,
+.woocommerce-info {
+    background: var(--tee-blue-soft);
+    border-top-color: var(--tee-blue);
+    color: var(--tee-ink);
+}
+
+.woocommerce-message::before,
+.woocommerce-info::before {
+    color: var(--tee-blue);
 }
 
 /* Astra footer */
 #colophon {
-    border-top: 3px solid var(--tee-clay);
+    border-top: 1px solid #263a5c;
 }
 
 #colophon .site-primary-footer-wrap,
@@ -127,55 +232,80 @@ body {
 #colophon .site-below-footer-wrap,
 #colophon .footer-adv,
 #colophon .ast-small-footer {
-    background: var(--tee-dune);
-    color: var(--tee-ink);
+    background: #172b4d;
+    color: #ffffff;
 }
 
 #colophon .widget-title,
 #colophon .site-footer-primary-section,
 #colophon .site-footer-above-section,
 #colophon .site-footer-below-section,
+#colophon .ast-footer-copyright,
 #colophon .ast-small-footer {
-    color: var(--tee-ink);
+    color: #ffffff;
 }
 
 #colophon .widget-title {
-    text-decoration: underline;
-    text-decoration-color: var(--tee-clay);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.3em;
+    font-weight: 700;
+    text-decoration: none;
 }
 
 #colophon a {
-    color: var(--tee-ink);
+    color: #dbeafe;
 }
 
 #colophon a:hover,
 #colophon a:focus-visible {
-    color: var(--tee-clay);
+    color: #ffffff;
     text-decoration: underline;
     text-underline-offset: 0.2em;
 }
 
 :is(#masthead, .site-content, #colophon, #footer-sitemap-content, #footer-subscription-content) :focus-visible {
-    outline: 3px solid var(--tee-clay);
+    outline: 3px solid var(--tee-blue);
     outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .home .entry-content .wp-block-button__link,
-    .woocommerce ul.products li.product .button,
-    .wc-block-product-template .wp-block-button__link,
-    .wc-block-product-template > li,
-    .woocommerce ul.products li.product {
-        transition: none;
+@media (max-width: 768px) {
+    .woocommerce ul.products {
+        gap: 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .home .entry-content .wp-block-button__link:hover,
-    .woocommerce ul.products li.product .button:hover,
-    .wc-block-product-template .wp-block-button__link:hover,
-    .wc-block-product-template > li:hover,
-    .woocommerce ul.products li.product:hover {
-        transform: none;
+    .woocommerce ul.products li.product {
+        padding: 10px;
+    }
+
+    .woocommerce .woocommerce-result-count,
+    .woocommerce .woocommerce-ordering {
+        float: none;
+        margin-bottom: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .woocommerce ul.products {
+        gap: 10px;
+    }
+
+    .woocommerce ul.products li.product {
+        padding: 8px;
+    }
+
+    .woocommerce ul.products li.product .woocommerce-loop-product__title,
+    .woocommerce ul.products li.product .price {
+        font-size: 0.9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .woocommerce ul.products li.product,
+    .woocommerce a.button,
+    .woocommerce button.button,
+    .woocommerce input.button,
+    .woocommerce #respond input#submit,
+    .home .entry-content .wp-block-button__link,
+    .wc-block-product-template .wp-block-button__link {
+        transition: none;
     }
 }
